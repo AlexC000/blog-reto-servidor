@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  reto_laravel:
+    build: .
+    container_name: reto_laravel
+    ports:
+      - "8001:80"
+    env_file:
+      - .env
+    depends_on:
+      - mysql
+    volumes:
+      - .:/var/www/html
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_reto
+    environment:
+      MYSQL_DATABASE: blog_db
+      MYSQL_ROOT_PASSWORD:
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
